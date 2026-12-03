@@ -295,7 +295,7 @@ const vgc=document.createElement('canvas');vgc.width=320;vgc.height=180;const vb
 // game
 let seen=false,px=160,py=122,dir='down',anim=0,open=false,t=0,cam=0;const keys={};
 const BN=[[72,108],[208,108],[352,108],[480,108]];
-const blk=(x,y)=>BN.some(n=>x>n[0]-4&&x<n[0]+44&&y>=n[1]&&y<=n[1]+14);
+const blk=(x,y)=>BN.some(n=>x>n[0]-4&&x<n[0]+44&&y>n[1]+4&&y<n[1]+14);
 function nearest(){let k=-1,d=99;S.forEach((s,i)=>{const dx=Math.abs(px-s.cx);if(dx<s.r&&py<=98&&dx<d){d=dx;k=i}});return k}
 function step(){if(open)return;let dx=0,dy=0;
  if(keys.left)dx=-1;if(keys.right)dx=1;if(keys.up)dy=-1;if(keys.down)dy=1;
@@ -308,6 +308,7 @@ function render(){
  g.fillStyle='rgba(0,0,0,.35)';g.fillRect(Math.round(px)-cam-6,Math.round(py)-1,12,2);
  const s=anim?(((anim/8)|0)%2?1:2):0;
  draw(g,rects(dir==='left'?'right':dir,s),Math.round(px)-cam,Math.round(py),dir==='left',P);
+ if(py<=112)BN.forEach(n=>{const sx=n[0]-cam;if(sx>-44&&sx<320){g.drawImage(bgc,n[0],n[1],40,14,sx,n[1],40,14);g.drawImage(vgc,sx,n[1],40,14,sx,n[1],40,14)}});
  const wl=document.getElementById('welcome');wl.hidden=seen||open||n>=0;
  const tip=document.getElementById('tip'),key=n>=0&&!open?n:-1;
  if(tip.dataset.k!==String(key)){tip.dataset.k=key;tip.replaceChildren();tip.hidden=key<0;

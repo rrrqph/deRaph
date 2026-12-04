@@ -211,7 +211,7 @@ function preview(s){
  link.onclick=e=>{e.preventDefault();fig.hidden=!fig.hidden;card.classList.toggle('wide',!fig.hidden);link.textContent=fig.hidden?'See preview \u25b8':'Hide preview \u25c2'}
 }
 const cv=document.getElementById('c'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
-const P={H:'#6a4128',h:'#8c5a37',S:'#f6d3b3',B:'#f0a39a',C:'#2f3333',c:'#5a3519',K:'#16161a',W:'#fbfbf8',T:'#16161a',G:'#2b2b30',g:'#c9a46a',O:'#2a1810',N:'#f7f5f0',n:'#d5d0c6',E:'#34343a'};
+const P={H:'#6a4128',h:'#8c5a37',S:'#f6d3b3',B:'#f0a39a',C:'#2f3333',c:'#5a3519',K:'#16161a',W:'#fbfbf8',T:'#16161a',G:'#2b2b30',g:'#c9a46a',O:'#2a1810',N:'#f7f5f0',n:'#d5d0c6',E:'#34343a',d:'#6a3e21',f:'#9d6b42',k:'#1c1714',r:'#d0463c'}};
 const SIL={};for(const k in P)SIL[k]='#14100d';
 // character
 function rects(d,s){
@@ -246,6 +246,20 @@ function rects(d,s){
 function draw(c,R,x,y,flip,pal){
  const put=(dx,dy,col)=>R.forEach(r=>{c.fillStyle=col||pal[r[4]];c.fillRect(x+(flip?-r[0]-r[2]:r[0])+dx,y+r[1]+dy,r[2],r[3])});
  [[1,0],[-1,0],[0,1],[0,-1]].forEach(o=>put(o[0],o[1],pal.O));put(0,0)}
+function dogRects(s,v){const R=[],a=(x,y,w,h,k)=>R.push([x,y,w,h,k]);
+ const l1=s===1?2:3,l2=s===2?2:3;
+ if(v==='front'||v==='back'){
+  a(-3,-l1,1,l1,'d');a(2,-l2,1,l2,'d');a(-3,-6,6,3,'d');
+  if(v==='front'){a(-3,-6,1,2,'k');a(2,-6,1,2,'k');a(-1,-5,2,2,'f');a(-2,-6,4,1,'r');
+   a(-3,-10,6,4,'d');a(-2,-11,4,2,'f');a(-4,-10,1,4,'k');a(3,-10,1,4,'k');a(-1,-8,2,2,'f');a(-1,-8,2,1,'k');a(-2,-9,1,1,'k');a(1,-9,1,1,'k')}
+  else{a(-3,-6,6,2,'k');a(-3,-10,6,4,'d');a(-2,-11,4,2,'f');a(-4,-10,1,4,'k');a(3,-10,1,4,'k');a(-1,-9,2,3,'d');a(-1,-9,2,1,'k')}
+  return R}
+ a(-3,-l2,1,l2,'d');a(-1,-l1,1,l1,'d');a(1,-l2,1,l2,'d');a(3,-l1,1,l1,'d');
+ a(-4,-6,9,3,'d');a(-3,-6,4,1,'k');a(-4,-6,1,2,'k');a(3,-5,2,2,'f');
+ a(-5,-8,1,2,'d');a(-5,-9,1,1,'k');
+ a(3,-9,4,4,'d');a(3,-10,3,1,'f');a(2,-8,1,3,'k');
+ a(6,-7,2,2,'f');a(7,-7,1,1,'k');a(5,-8,1,1,'k');a(2,-5,2,1,'r');
+ return R}
 // static background, drawn once
 let seed=9;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const bgc=document.createElement('canvas');bgc.width=640;bgc.height=180;const b=bgc.getContext('2d');
@@ -261,20 +275,6 @@ function bench(x,y){
   R(x+3,y+7,3,6,'#9d8d72');
   R(x+34,y+7,3,6,'#9d8d72');
 }
-function dogRects(s,v){const R=[],a=(x,y,w,h,k)=>R.push([x,y,w,h,k]);
- const l1=s===1?2:3,l2=s===2?2:3;
- if(v==='front'||v==='back'){
-  a(-3,-l1,1,l1,'d');a(2,-l2,1,l2,'d');a(-3,-6,6,3,'d');
-  if(v==='front'){a(-3,-6,1,2,'k');a(2,-6,1,2,'k');a(-1,-5,2,2,'f');a(-2,-6,4,1,'r');
-   a(-3,-10,6,4,'d');a(-2,-11,4,2,'f');a(-4,-10,1,4,'k');a(3,-10,1,4,'k');a(-1,-8,2,2,'f');a(-1,-8,2,1,'k');a(-2,-9,1,1,'k');a(1,-9,1,1,'k')}
-  else{a(-3,-6,6,2,'k');a(-3,-10,6,4,'d');a(-2,-11,4,2,'f');a(-4,-10,1,4,'k');a(3,-10,1,4,'k');a(-1,-9,2,3,'d');a(-1,-9,2,1,'k')}
-  return R}
- a(-3,-l2,1,l2,'d');a(-1,-l1,1,l1,'d');a(1,-l2,1,l2,'d');a(3,-l1,1,l1,'d');
- a(-4,-6,9,3,'d');a(-3,-6,4,1,'k');a(-4,-6,1,2,'k');a(3,-5,2,2,'f');
- a(-5,-8,1,2,'d');a(-5,-9,1,1,'k');
- a(3,-9,4,4,'d');a(3,-10,3,1,'f');a(2,-8,1,3,'k');
- a(6,-7,2,2,'f');a(7,-7,1,1,'k');a(5,-8,1,1,'k');a(2,-5,2,1,'r');
- return R}
 // wall
 R(0,0,640,70,'#8b8272');for(let x=0;x<640;x+=16)R(x,0,1,70,'#857c6c');
 R(0,0,640,5,'#5c5448');R(0,5,640,1,'#6f675a');R(0,62,640,8,'#5c5448');R(0,70,640,4,'#b9ae98');
@@ -319,7 +319,7 @@ function step(){if(open)return;let dx=0,dy=0;
 function render(){
  t++;cam=Math.round(Math.min(320,Math.max(0,px-160)));g.drawImage(bgc,cam,0,320,180,0,0,320,180);g.drawImage(vgc,0,0);const n=nearest();
  if(n>=0&&!open&&(t>>4)%2){const s=S[n];g.strokeStyle='#e5bd62';g.lineWidth=1;g.strokeRect(s.bx-cam+.5,s.by+.5,s.bw,s.bh)}
- g.fillStyle='rgba(0,0,0,.35)';g.fillRect(Math.round(px)-cam-6,Math.round(py)-1,12,2);
+ g.fillStyle='#7a1f2b';for(let i=0;i<=N;i++){const u=i/N;g.fillRect(Math.round(hx+(cx-hx)*u)-cam,Math.round(hy+(cy-hy)*u+Math.sin(Math.PI*u)*sag),1,1)}}
  const s=anim?(((anim/8)|0)%2?1:2):0;
  draw(g,rects(dir==='left'?'right':dir,s),Math.round(px)-cam,Math.round(py),dir==='left',P);
  if(py<=112)BN.forEach(n=>{const sx=n[0]-cam;if(sx>-44&&sx<320){g.drawImage(bgc,n[0],n[1],40,14,sx,n[1],40,14);g.drawImage(vgc,sx,n[1],40,14,sx,n[1],40,14)}});

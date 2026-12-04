@@ -329,9 +329,11 @@ function render(){
   if(key>=0){const s=S[key],d=document.createElement('span'),a=document.createElement('span');
    d.className='d';d.textContent=INFO[s.n]||s.h;a.textContent=(matchMedia('(pointer:coarse)').matches?'A':'E')+': open '+s.n;tip.append(a,d)}}}
 function loop(){step();render();requestAnimationFrame(loop)}
-const ents=[[py,()=>draw(g,rects(...),...)],[dg.y,()=>draw(g,dogRects(ds,dg.v),Math.round(dg.x)-cam,Math.round(dg.y),dg.v==='side'&&dg.f<0,P)]].sort((p,q)=>p[0]-q[0]);
+g.fillStyle='rgba(0,0,0,.35)';g.fillRect(Math.round(px)-cam-6,Math.round(py)-1,12,2);g.fillRect(Math.round(dg.x)-cam-4,Math.round(dg.y)-1,8,2);
+const s=anim?(((anim/8)|0)%2?1:2):0,ds=dg.a?(((dg.a/6)|0)%2?1:2):0;
+const ents=[[py,()=>draw(g,rects(dir==='left'?'right':dir,s),Math.round(px)-cam,Math.round(py),dir==='left',P)],[dg.y,()=>draw(g,dogRects(ds,dg.v),Math.round(dg.x)-cam,Math.round(dg.y),dg.v==='side'&&dg.f<0,P)]].sort((p,q)=>p[0]-q[0]);
 ents.filter(e=>e[0]<=112).forEach(e=>e[1]());
-BN.forEach(n=>{ /* redraw the bench over anyone standing behind it */ });
+BN.forEach(n=>{const sx=n[0]-cam;if(sx>-44&&sx<320){g.drawImage(bgc,n[0],n[1],40,14,sx,n[1],40,14);g.drawImage(vgc,sx,n[1],40,14,sx,n[1],40,14)}});
 ents.filter(e=>e[0]>112).forEach(e=>e[1]());
 {const hx=px+(dir==='right'?1:dir==='left'?-1:dir==='down'?-4:4),hy=py-5,cx=dg.v==='side'?dg.x+dg.f*3:dg.x,cy=dg.y-(dg.v==='side'?5:6),L=Math.hypot(cx-hx,cy-hy),N=Math.max(1,Math.ceil(L)),sag=Math.min(5,Math.max(0,(26-L)*.3));
  g.fillStyle='#7a1f2b';for(let i=0;i<=N;i++){const u=i/N;g.fillRect(Math.round(hx+(cx-hx)*u)-cam,Math.round(hy+(cy-hy)*u+Math.sin(Math.PI*u)*sag),1,1)}}

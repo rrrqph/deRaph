@@ -211,7 +211,7 @@ function preview(s){
  link.onclick=e=>{e.preventDefault();fig.hidden=!fig.hidden;card.classList.toggle('wide',!fig.hidden);link.textContent=fig.hidden?'See preview \u25b8':'Hide preview \u25c2'}
 }
 const cv=document.getElementById('c'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
-const P={H:'#6a4128',h:'#8c5a37',S:'#f6d3b3',B:'#f0a39a',C:'#2f3333',c:'#5a3519',K:'#16161a',W:'#fbfbf8',T:'#16161a',G:'#2b2b30',g:'#c9a46a',O:'#2a1810',N:'#f7f5f0',n:'#d5d0c6',E:'#34343a',d:'#6a3e21',f:'#9d6b42',k:'#1c1714',r:'#d0463c'}};
+const P={H:'#6a4128',h:'#8c5a37',S:'#f6d3b3',B:'#f0a39a',C:'#2f3333',c:'#5a3519',K:'#16161a',W:'#fbfbf8',T:'#16161a',G:'#2b2b30',g:'#c9a46a',O:'#2a1810',N:'#f7f5f0',n:'#d5d0c6',E:'#34343a',d:'#6a3e21',f:'#9d6b42',k:'#1c1714',r:'#d0463c'};
 const SIL={};for(const k in P)SIL[k]='#14100d';
 // character
 function rects(d,s){
@@ -309,34 +309,6 @@ const vgc=document.createElement('canvas');vgc.width=320;vgc.height=180;const vb
 // game
 let seen=false,px=160,py=122,dir='down',anim=0,open=false,t=0,cam=0;const keys={};
 const BN=[[72,108],[208,108],[352,108],[480,108]];
-const blk=(x,y)=>BN.some(n=>x>n[0]-4&&x<n[0]+44&&y>n[1]+4&&y<n[1]+14);
-function nearest(){let k=-1,d=99;S.forEach((s,i)=>{const dx=Math.abs(px-s.cx);if(dx<s.r&&py<=98&&dx<d){d=dx;k=i}});return k}
-function step(){if(open)return;let dx=0,dy=0;
- if(keys.left)dx=-1;if(keys.right)dx=1;if(keys.up)dy=-1;if(keys.down)dy=1;
- if(dx||dy){seen=true;if(dy)dir=dy<0?'up':'down';if(dx)dir=dx<0?'left':'right';anim++;
-  const nx=Math.min(628,Math.max(12,px+dx*.9)),ny=Math.min(176,Math.max(86,py+dy*.9));
-  if(!blk(nx,py))px=nx;if(!blk(px,ny))py=ny}else anim=0}
-function render(){
- t++;cam=Math.round(Math.min(320,Math.max(0,px-160)));g.drawImage(bgc,cam,0,320,180,0,0,320,180);g.drawImage(vgc,0,0);const n=nearest();
- if(n>=0&&!open&&(t>>4)%2){const s=S[n];g.strokeStyle='#e5bd62';g.lineWidth=1;g.strokeRect(s.bx-cam+.5,s.by+.5,s.bw,s.bh)}
- g.fillStyle='#7a1f2b';for(let i=0;i<=N;i++){const u=i/N;g.fillRect(Math.round(hx+(cx-hx)*u)-cam,Math.round(hy+(cy-hy)*u+Math.sin(Math.PI*u)*sag),1,1)}}
- const s=anim?(((anim/8)|0)%2?1:2):0;
- draw(g,rects(dir==='left'?'right':dir,s),Math.round(px)-cam,Math.round(py),dir==='left',P);
- if(py<=112)BN.forEach(n=>{const sx=n[0]-cam;if(sx>-44&&sx<320){g.drawImage(bgc,n[0],n[1],40,14,sx,n[1],40,14);g.drawImage(vgc,sx,n[1],40,14,sx,n[1],40,14)}});
- const wl=document.getElementById('welcome');wl.hidden=seen||open||n>=0;
- const tip=document.getElementById('tip'),key=n>=0&&!open?n:-1;
- if(tip.dataset.k!==String(key)){tip.dataset.k=key;tip.replaceChildren();tip.hidden=key<0;
-  if(key>=0){const s=S[key],d=document.createElement('span'),a=document.createElement('span');
-   d.className='d';d.textContent=INFO[s.n]||s.h;a.textContent=(matchMedia('(pointer:coarse)').matches?'A':'E')+': open '+s.n;tip.append(a,d)}}}
-function loop(){step();render();requestAnimationFrame(loop)}
-g.fillStyle='rgba(0,0,0,.35)';g.fillRect(Math.round(px)-cam-6,Math.round(py)-1,12,2);g.fillRect(Math.round(dg.x)-cam-4,Math.round(dg.y)-1,8,2);
-const s=anim?(((anim/8)|0)%2?1:2):0,ds=dg.a?(((dg.a/6)|0)%2?1:2):0;
-const ents=[[py,()=>draw(g,rects(dir==='left'?'right':dir,s),Math.round(px)-cam,Math.round(py),dir==='left',P)],[dg.y,()=>draw(g,dogRects(ds,dg.v),Math.round(dg.x)-cam,Math.round(dg.y),dg.v==='side'&&dg.f<0,P)]].sort((p,q)=>p[0]-q[0]);
-ents.filter(e=>e[0]<=112).forEach(e=>e[1]());
-BN.forEach(n=>{const sx=n[0]-cam;if(sx>-44&&sx<320){g.drawImage(bgc,n[0],n[1],40,14,sx,n[1],40,14);g.drawImage(vgc,sx,n[1],40,14,sx,n[1],40,14)}});
-ents.filter(e=>e[0]>112).forEach(e=>e[1]());
-{const hx=px+(dir==='right'?1:dir==='left'?-1:dir==='down'?-4:4),hy=py-5,cx=dg.v==='side'?dg.x+dg.f*3:dg.x,cy=dg.y-(dg.v==='side'?5:6),L=Math.hypot(cx-hx,cy-hy),N=Math.max(1,Math.ceil(L)),sag=Math.min(5,Math.max(0,(26-L)*.3));
- g.fillStyle='#7a1f2b';for(let i=0;i<=N;i++){const u=i/N;g.fillRect(Math.round(hx+(cx-hx)*u)-cam,Math.round(hy+(cy-hy)*u+Math.sin(Math.PI*u)*sag),1,1)}}
 const dg={x:144,y:124,f:1,a:0,v:'side'};let side=1;
 function dogStep(){if(dir==='left')side=-1;else if(dir==='right')side=1;
  const tx=px-side*22;let ty=py+(dir==='up'?8:dir==='down'?-8:0);if(blk(tx,ty)||ty>176||ty<86)ty=py;
@@ -349,6 +321,28 @@ function dogStep(){if(dir==='left')side=-1;else if(dir==='right')side=1;
   if(!blk(dg.x,ny)){dg.y=ny;moved=true}
   else{const b=BN.find(n=>dg.x>n[0]-4&&dg.x<n[0]+44);if(b){const e=dg.x-b[0]<20?b[0]-5:b[0]+45;dg.x+=Math.sign(e-dg.x)*.9;moved=true}}}
  dg.a=moved?dg.a+1:0}
+const blk=(x,y)=>BN.some(n=>x>n[0]-4&&x<n[0]+44&&y>n[1]+4&&y<n[1]+14);
+function nearest(){let k=-1,d=99;S.forEach((s,i)=>{const dx=Math.abs(px-s.cx);if(dx<s.r&&py<=98&&dx<d){d=dx;k=i}});return k}
+function step(){if(open)return;let dx=0,dy=0;
+ if(keys.left)dx=-1;if(keys.right)dx=1;if(keys.up)dy=-1;if(keys.down)dy=1;
+ if(dx||dy){seen=true;if(dy)dir=dy<0?'up':'down';if(dx)dir=dx<0?'left':'right';anim++;
+  const nx=Math.min(628,Math.max(12,px+dx*.9)),ny=Math.min(176,Math.max(86,py+dy*.9));
+  if(!blk(nx,py))px=nx;if(!blk(px,ny))py=ny}else anim=0}
+function render(){
+ t++;cam=Math.round(Math.min(320,Math.max(0,px-160)));g.drawImage(bgc,cam,0,320,180,0,0,320,180);g.drawImage(vgc,0,0);const n=nearest();
+ if(n>=0&&!open&&(t>>4)%2){const s=S[n];g.strokeStyle='#e5bd62';g.lineWidth=1;g.strokeRect(s.bx-cam+.5,s.by+.5,s.bw,s.bh)}
+g.fillStyle='rgba(0,0,0,.35)';g.fillRect(Math.round(px)-cam-6,Math.round(py)-1,12,2);g.fillRect(Math.round(dg.x)-cam-4,Math.round(dg.y)-1,8,2);
+ const s=anim?(((anim/8)|0)%2?1:2):0,ds=dg.a?(((dg.a/6)|0)%2?1:2):0;
+ const ents=[[py,()=>draw(g,rects(dir==='left'?'right':dir,s),Math.round(px)-cam,Math.round(py),dir==='left',P)],[dg.y,()=>draw(g,dogRects(ds,dg.v),Math.round(dg.x)-cam,Math.round(dg.y),dg.v==='side'&&dg.f<0,P)]].sort((p,q)=>p[0]-q[0]);
+ ents.filter(e=>e[0]<=112).forEach(e=>e[1]());
+ BN.forEach(n=>{const sx=n[0]-cam;if(sx>-44&&sx<320){g.drawImage(bgc,n[0],n[1],40,14,sx,n[1],40,14);g.drawImage(vgc,sx,n[1],40,14,sx,n[1],40,14)}});
+ ents.filter(e=>e[0]>112).forEach(e=>e[1]());
+ {const hx=px+(dir==='right'?1:dir==='left'?-1:dir==='down'?-4:4),hy=py-5,cx=dg.v==='side'?dg.x+dg.f*3:dg.x,cy=dg.y-(dg.v==='side'?5:6),L=Math.hypot(cx-hx,cy-hy),N=Math.max(1,Math.ceil(L)),sag=Math.min(5,Math.max(0,(26-L)*.3));
+  g.fillStyle='#7a1f2b';for(let i=0;i<=N;i++){const u=i/N;g.fillRect(Math.round(hx+(cx-hx)*u)-cam,Math.round(hy+(cy-hy)*u+Math.sin(Math.PI*u)*sag),1,1)}}
+ if(tip.dataset.k!==String(key)){tip.dataset.k=key;tip.replaceChildren();tip.hidden=key<0;
+  if(key>=0){const s=S[key],d=document.createElement('span'),a=document.createElement('span');
+   d.className='d';d.textContent=INFO[s.n]||s.h;a.textContent=(matchMedia('(pointer:coarse)').matches?'A':'E')+': open '+s.n;tip.append(a,d)}}}
+function loop(){step();render();requestAnimationFrame(loop)}
 function act(){if(open){close();return}const n=nearest();if(n<0)return;seen=true;
  document.getElementById('pt').textContent=S[n].h;document.getElementById('pb').innerHTML=S[n].b;preview(S[n]);
  document.getElementById('panel').classList.add('on');open=true;stickReset();for(const k in keys)keys[k]=0}

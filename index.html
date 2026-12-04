@@ -327,7 +327,7 @@ function step(){if(open)return;let dx=0,dy=0;
  if(keys.left)dx=-1;if(keys.right)dx=1;if(keys.up)dy=-1;if(keys.down)dy=1;
  if(dx||dy){seen=true;if(dy)dir=dy<0?'up':'down';if(dx)dir=dx<0?'left':'right';anim++;
   const nx=Math.min(628,Math.max(12,px+dx*.9)),ny=Math.min(176,Math.max(86,py+dy*.9));
-  if(!blk(nx,py))px=nx;if(!blk(px,ny))py=ny}else anim=0}
+  if(!blk(nx,py))px=nx;if(!blk(px,ny))py=ny}else anim=0;dogStep()}
 function render(){
  t++;cam=Math.round(Math.min(320,Math.max(0,px-160)));g.drawImage(bgc,cam,0,320,180,0,0,320,180);g.drawImage(vgc,0,0);const n=nearest();
  if(n>=0&&!open&&(t>>4)%2){const s=S[n];g.strokeStyle='#e5bd62';g.lineWidth=1;g.strokeRect(s.bx-cam+.5,s.by+.5,s.bw,s.bh)}
